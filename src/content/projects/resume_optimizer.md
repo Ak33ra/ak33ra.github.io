@@ -14,7 +14,7 @@ links:
 featured: true
 ---
 
-# Overview
+## Overview
 Inspired by Karpathy's autoresearch (and not wanting to manually create a 
 resume/cv for each new application), I developed this simple harness that 
 turns your AI agent into a resume creating machine. 
@@ -35,7 +35,7 @@ agents.
 What a great way to burn tokens! (Developing this project may or may not have 
 also been a way to use free tokens...)
 
-# Ok, does it work? 
+## Ok, does it work?
 Good question. I was also skeptical since resume creation is a pretty 
 trivial task. I looked into a few things:
 1. Does the round-based optimization actually help?
@@ -72,7 +72,7 @@ doesn't benefit much from an autoresearch-like
 setup. At this point, I was going to just delete the repo, but I thought I'd 
 evaluate it versus an unharnessed baseline as well. 
 
-## Harness vs no harness 
+### Harness vs no harness
 In terms of overall score, averaged across a few independent attempts, neither 
 Opus 4.8 nor Sonnet benefitted from being ran for one round with the harness.
 This should be obvious, since the point is improvement over multiple rounds 
@@ -85,7 +85,7 @@ The unharnessed agents,
 even Opus, fabricated or "inferred" details and consistently produced a 
 pdf longer than a page. 
 
-# Recommended use
+## Recommended use
 First, make sure to follow recommended privacy guidelines (basically make a 
 private fork) to ensure your personal material doesn't get pushed to github.
 

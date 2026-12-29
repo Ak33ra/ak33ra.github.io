@@ -59,6 +59,7 @@ This is the minimum we always meet. Higher is welcome; lower is a regression.
 - **WCAG AA color contrast** (4.5:1 body, 3:1 large text) — enforced at the token level so every component inherits it.
 - **Keyboard navigable.** Visible focus indicators preserved; never `outline: none` without a replacement.
 - **Semantic landmarks.** One `<main>`, real `<nav>`, real heading hierarchy. No `<div>` soup where semantic elements exist.
+- The layout supplies the page title as `<h1>`. Use `##` for Markdown sections and `###` for subsections.
 
 ## Performance budget
 

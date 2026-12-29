@@ -6,6 +6,8 @@
  * grows a second unrelated concern, group each concern under its own exported const.
  */
 
+export const site_name = 'Akira van de Groenendaal';
+
 /**
  * Which content collections appear in the home-page "Recent" feed (<MixedFeed>).
  *

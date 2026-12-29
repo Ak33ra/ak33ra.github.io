@@ -1,9 +1,12 @@
 ---
+import { site_name } from '../site.config';
+
 interface Item {
   url: string;
   title: string;
   date: Date;
   summary?: string;
+  authors?: string;
   type?: string;      // optional label rendered in mono on the left ("blog" / "project" / …)
   meta?: string;      // optional suffix after date ("· Wired", "· Q1 2026")
 }
@@ -22,6 +25,13 @@ const { items, heading: Heading = 'h2' } = Astro.props;
       <div class="entry-list__body">
         <Heading class="entry-list__title"><a href={item.url}>{item.title}</a></Heading>
         {item.summary && <p class="entry-list__summary">{item.summary}</p>}
+        {item.authors && (
+          <p class="entry-list__summary">
+            {item.authors.trim().split(/\s*,\s*/).map((author, index) => (
+              <>{index > 0 && ', '}{author === site_name ? <strong>{author}</strong> : author}</>
+            ))}
+          </p>
+        )}
       </div>
       <time class="entry-list__date" datetime={item.date.toISOString()}>
         {item.date.toISOString().slice(0, 10)}{item.meta && ` · ${item.meta}`}
@@ -87,6 +97,10 @@ const { items, heading: Heading = 'h2' } = Astro.props;
     margin: 0;
     color: var(--color-fg-muted);
     font-size: var(--text-sm);
+  }
+
+  .entry-list__summary strong {
+    color: var(--color-accent-hover);
   }
 
   .entry-list__date {

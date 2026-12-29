@@ -24,12 +24,12 @@ const semesters_str = entry.data.semesters.join(' · ');
     />
   )}
   <div class="teaching-card__body">
-    <h3 class="teaching-card__title">
+    <h2 class="teaching-card__title">
       <a href={`/teaching/${entry.id}`}>
         <span class="teaching-card__code">{entry.data.course_code}</span>
         <span class="teaching-card__name">{entry.data.course_name}</span>
       </a>
-    </h3>
+    </h2>
     <p class="teaching-card__meta">{entry.data.role} · {semesters_str}</p>
     <p class="teaching-card__summary">{entry.data.summary}</p>
     {entry.data.course_url && (

@@ -7,6 +7,8 @@
  * to BaseLayout which forwards them here.
  */
 
+import { site_name } from '../site.config';
+
 type Props = {
   title: string;
   description: string;
@@ -21,7 +23,6 @@ type Props = {
   author?: string;
 };
 
-const SITE_NAME = 'Akira van de Groenendaal';
 const SITE_LOCALE = 'en_US';
 
 const {
@@ -49,7 +50,7 @@ const og_image_abs = og_image ? new URL(og_image, Astro.site).href : undefined;
 <meta property="og:description" content={description} />
 <meta property="og:type" content={og_type} />
 <meta property="og:url" content={canonical} />
-<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:site_name" content={site_name} />
 <meta property="og:locale" content={SITE_LOCALE} />
 {og_image_abs && <meta property="og:image" content={og_image_abs} />}
 
