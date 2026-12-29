@@ -52,10 +52,28 @@ function rehype_figure() {
   return (tree) => walk(tree);
 }
 
+const empty_indexes = new Set();
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ak33ra.github.io',
-  integrations: [sitemap()],
+  integrations: [
+    {
+      name: 'detect-empty-indexes',
+      hooks: {
+        'astro:build:done': ({ pages }) => {
+          empty_indexes.clear();
+          for (const index of ['notes/', 'tags/']) {
+            const has_entries = pages.some(
+              ({ pathname }) => pathname.startsWith(index) && pathname !== index
+            );
+            if (!has_entries) empty_indexes.add(`/${index}`);
+          }
+        },
+      },
+    },
+    sitemap({ filter: (url) => !empty_indexes.has(new URL(url).pathname) }),
+  ],
   // Math: remark-math parses `$inline$` / `$$block$$`; rehype-katex renders it to
   // static HTML at build time (no client JS). KaTeX's stylesheet + self-hosted fonts
   // are imported once in BaseLayout — see src/layouts/BaseLayout.astro.
