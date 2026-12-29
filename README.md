@@ -35,7 +35,7 @@ src/
 │   ├── blog/
 │   ├── projects/
 │   ├── notes/
-│   └── writing/
+│   └── publications/
 ├── components/              UI building blocks
 ├── layouts/                 BaseLayout, MarkdownPostLayout, MarkdownPageLayout
 ├── pages/                   Routes (.astro and .md)
@@ -64,7 +64,7 @@ cp templates/blog.md src/content/blog/<slug>/index.md
 cp templates/project.md   src/content/projects/<slug>.md
 cp templates/teaching.md  src/content/teaching/<slug>.md
 cp templates/note.md      src/content/notes/<slug>.md
-cp templates/writing.md   src/content/writing/<slug>.md
+cp templates/publication.md src/content/publications/<slug>.md
 
 # new static page (/now, /uses, /colophon, …)
 cp templates/page.md src/pages/<slug>.md
@@ -188,22 +188,11 @@ tags: ['meta']             # optional
 Body.
 ```
 
-### A writing entry (external)
+### A publication
 
-`src/content/writing/<slug>.md` — for articles published elsewhere.
+Copy `templates/publication.md` to `src/content/publications/<slug>.md`. Fill in all five fields and list the authors in paper order. See [FreeInference](src/content/publications/freeinference.md) for an example.
 
-```yaml
----
-title: 'Article title'
-pub_date: 2026-05-14
-venue: 'Where it was published'
-url: 'https://...'         # the canonical external link
-summary: '...'             # optional
-tags: ['research']         # optional
----
-
-Optional commentary about the piece. The frontmatter `url` is the destination.
-```
+The title links directly to the paper on both **Publications** and the homepage's **Recent** list. You can leave the Markdown body empty.
 
 ---
 
@@ -265,7 +254,7 @@ Common edits:
 | `/projects/` | `src/pages/projects/index.astro` |
 | `/teaching/` | `src/pages/teaching/index.astro` |
 | `/notes/` | `src/pages/notes/index.astro` |
-| `/writing/` | `src/pages/writing/index.astro` |
+| `/publications/` | `src/pages/publications/index.astro` |
 | `/tags/` | `src/pages/tags/index.astro` |
 | `/tags/<tag>/` | `src/pages/tags/[tag].astro` |
 
@@ -337,7 +326,7 @@ Switch via the `variant` prop on `<FluidHero>`. Only the selected variant ships 
 
 1. Define a schema in `src/content.config.ts` with `defineCollection({ loader: glob({...}), schema })`. Snake_case keys.
 2. Create `src/content/<collection>/` with markdown files.
-3. Create `src/pages/<collection>/[...slug].astro` — usually a clone of `src/pages/blog/[...slug].astro`.
+3. If entries have their own pages, use `src/pages/blog/[...slug].astro` as a starting point for `src/pages/<collection>/[...slug].astro`. Skip this step for collections that link directly to external pages.
 4. Create `src/pages/<collection>/index.astro` for the listing page.
 5. Add a nav link in `src/components/Navigation.astro`.
 6. Add a `feed_collections` entry in `src/site.config.ts` (`true`/`false`) and, if `true`, a matching mapper block in `src/components/MixedFeed.astro` so it can appear in the home "Recent" feed.

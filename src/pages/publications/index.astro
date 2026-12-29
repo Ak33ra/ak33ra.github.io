@@ -3,19 +3,19 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EntryList from '../../components/EntryList.astro';
 
-const all_writing = await getCollection('writing');
-const items = all_writing
+const all_publications = await getCollection('publications');
+const items = all_publications
   .sort((a, b) => b.data.pub_date.getTime() - a.data.pub_date.getTime())
-  .map((w) => ({
-    title: w.data.title,
-    date: w.data.pub_date,
-    url: `/writing/${w.id}`,
-    summary: w.data.summary,
-    meta: w.data.venue,
+  .map((p) => ({
+    title: p.data.title,
+    date: p.data.pub_date,
+    url: p.data.url,
+    summary: p.data.authors,
+    meta: p.data.venue,
   }));
 
-const page_title = "Writing";
-const description = "Writing — articles, essays, and pieces published elsewhere.";
+const page_title = "Publications";
+const description = "Research publications by Akira van de Groenendaal.";
 ---
 <BaseLayout page_title={page_title} description={description} wide>
   <EntryList items={items} />

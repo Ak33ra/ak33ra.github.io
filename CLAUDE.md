@@ -64,7 +64,7 @@ This is the minimum we always meet. Higher is welcome; lower is a regression.
 
 Targets, not hard ceilings. Goal: someone on a recent laptop over typical home Wi-Fi never has to wait.
 
-**Content pages** (blog, projects, writing):
+**Content pages** (blog, projects, publications):
 - LCP < 1.5s
 - Total page weight < 200KB including images
 - JS shipped < 20KB (just menu + theme toggle)
@@ -93,10 +93,10 @@ Collections — all registered in `src/content.config.ts`. "Scaffolded" means th
 - **`teaching/`** — courses TA'd at CMU: course_code, course_name, role, semesters[], last_taught (sortable), summary. Card-grid index. `TeachingCard` uses an `::after` overlay so the whole card is clickable while a separate "Course site →" link stays independently clickable (no nested anchors). Implemented.
 - **`notes/`** — short, often-updated thoughts (digital-garden style). Lower formality than blog. Scaffolded; no entries yet.
 - **`paper-summaries/`** — freeform summaries of papers read. Implemented. Metadata in frontmatter (`title`, `paper_url`, `authors?`, `venue?`, `paper_year?`, `pub_date`, `updated_date?`, `tags?`); the summary is the markdown body — write whatever headings fit (Summary, Key Insights, Techniques, Questions, …), omit any. Sorted by `updated_date ?? pub_date` (when *you* summarized it), not the paper's year. Index page carries an inline intro `<p class="lede">`. Nav label is "Paper Summaries"; route is `/paper-summaries/`. Mirrors the `~/research-notes` repo. Collection key is hyphenated (`'paper-summaries'`) so `getCollection('paper-summaries')` — the only hyphenated key. **Hidden from the home "Recent" feed by default** via `feed_collections['paper-summaries'] = false` in `src/site.config.ts` (kept out to avoid cluttering the feed) — the `/paper-summaries/` index still lists everything; flip the flag to re-include it in the feed.
-- **`writing/`** — external articles, essays, and pieces published elsewhere. Mostly link entries with metadata. Scaffolded; no entries yet. (Talks can be added as a sibling collection when there's something to put in it.)
+- **`publications/`** lists research papers, newest first. Each Markdown file provides `title`, `authors`, `pub_date`, `venue`, and `url` in frontmatter. Keep the authors in paper order as a single string. Both `/publications/` and the home "Recent" feed use `EntryList` and link directly to the paper.
 - **`news/`** — dated one-liners (awards, positions, milestones). Single `news.yaml` via the `file()` loader (keyed-object format, key = id), **not** glob/markdown — correct tool for one-liners. Home-page-only (recent 6, sorted by `date` desc); no detail pages, no `/news` archive (deferred until the list is long). Implemented.
 
-Routes mirror collections: `/blog/<slug>`, `/projects/<slug>`, etc. Each collection has a dynamic route (`src/pages/<collection>/[...slug].astro`) and an index page.
+Collections with local detail pages have an index and a dynamic route such as `/blog/<slug>`. Publications has only an index. News appears only on the home page.
 
 ### Adding a new collection
 
@@ -104,7 +104,7 @@ Adding a new content type is intentionally a mechanical, ~6-step operation. Futu
 
 1. Add a `defineCollection({ loader: glob({ pattern, base }), schema })` entry to `src/content.config.ts`. Snake_case keys in the schema.
 2. Create `src/content/<collection>/` and start dropping markdown files in.
-3. Create `src/pages/<collection>/[...slug].astro` for individual entries — usually a near-clone of `src/pages/blog/[...slug].astro`.
+3. For entries with local detail pages, create `src/pages/<collection>/[...slug].astro` using `src/pages/blog/[...slug].astro` as a starting point.
 4. Create `src/pages/<collection>/index.astro` for the listing.
 5. Add a nav link in `src/components/Navigation.astro`.
 6. Add a `feed_collections` entry in `src/site.config.ts` (`true`/`false`), and — if `true` — a matching mapper block in `src/components/MixedFeed.astro` so entries can surface in the home "Recent" feed. Keep the map complete: every registered collection gets a key, so the flag list stays an honest menu of what the feed can contain.
@@ -160,8 +160,9 @@ src/
 │   ├── news/                news.yaml — dated one-liners
 │   ├── paper-summaries/     paper summary entries
 │   ├── projects/            portfolio entries
+│   ├── publications/        research publication links
 │   └── teaching/            courses TA'd
-│                            (blog/, notes/, writing/ registered but no entries yet)
+│                            (notes/ registered but no entries yet)
 ├── assets/                  Local images optimized by astro:assets (e.g. headshot)
 ├── components/              Leaf-level UI building blocks
 ├── layouts/                 Page shells; compose components

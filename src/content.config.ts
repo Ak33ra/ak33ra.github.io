@@ -104,19 +104,18 @@ const notes = defineCollection({
   }),
 });
 
-const writing = defineCollection({
+const publications = defineCollection({
   loader: glob({
     pattern: '**/*.md',
-    base: './src/content/writing',
+    base: './src/content/publications',
     generateId: ({ entry }) => id_from_path(entry),
   }),
   schema: z.object({
     title: z.string(),
+    authors: z.string(),
     pub_date: z.coerce.date(),
     venue: z.string(),
     url: z.string().url(),
-    summary: z.string().optional(),
-    tags: z.array(z.string()).optional(),
   }),
 });
 
@@ -160,7 +159,7 @@ export const collections = {
   projects,
   teaching,
   notes,
-  writing,
+  publications,
   news,
   'paper-summaries': paper_summaries,
 };

@@ -330,11 +330,11 @@ main {
   text-underline-offset: 0.4em;
 }
 
-:has(.menu[aria-expanded="true"]) .nav-links {
+:where(.menu[aria-expanded="true"]) + .nav-links {
   display: block;
 }
 
-@media screen and (min-width: 636px) {
+@media screen and (min-width: 48rem) {
   .nav-links {
     display: flex;
     gap: var(--space-6);

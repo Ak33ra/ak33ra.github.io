@@ -22,7 +22,7 @@ export const feed_collections = {
   projects: true,
   teaching: true,
   notes: false,
-  writing: false,
+  publications: true,
   'paper-summaries': false, // hidden from the Recent feed; /paper-summaries/ still lists them
 } as const;
 
@@ -43,7 +43,7 @@ export const nav_sections = {
   projects: true,
   teaching: true,
   notes: false, // no entries yet — hidden until there's content
+  publications: true,
   'paper-summaries': true,
-  writing: false, // no entries yet — hidden until there's content
   about: true,
 } as const;
